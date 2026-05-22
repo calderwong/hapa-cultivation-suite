@@ -1,0 +1,16 @@
+{
+  "version": "1.0",
+  "createdAt": 1767186305151,
+  "host": {
+    "hostname": "Calders-Mac-Studio.local",
+    "platform": "darwin",
+    "arch": "arm64",
+    "release": "24.3.0"
+  },
+  "argv": [
+    "--outDir",
+    "pulse_artifacts_smoke",
+    "--file",
+    "smoke.json"
+  ]
+}

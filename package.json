@@ -1,0 +1,23 @@
+{
+  "name": "hapa-cultivation-suite",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "workers/*"
+  ],
+  "scripts": {
+    "build": "npm --workspaces run build",
+    "build:zip": "node scripts/build-capsules.mjs",
+    "validate:capsules": "node scripts/build-capsules.mjs validate --inDir capsules",
+    "validate": "npm --workspaces run validate",
+    "test": "npm --workspaces run test --if-present",
+    "e2e": "npm run build && playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.48.0",
+    "@types/node": "20.19.2",
+    "vite": "7.3.0"
+  }
+}

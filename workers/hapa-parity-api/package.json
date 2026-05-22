@@ -1,0 +1,31 @@
+{
+  "name": "@hapa/hapa-parity-api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "hapa-parity-api": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "validate": "tsc -p tsconfig.build.json --noEmit",
+    "start": "node dist/cli.js",
+    "test": "npm --prefix ../.. --workspace @hapa/spine-protocol run build && npm --prefix ../.. --workspace @hapa/hapa-port-schema run build && npm run build && node --test \"test/**/*.test.js\""
+  },
+  "dependencies": {
+    "@hapa/hapa-port-schema": "0.1.0",
+    "@hapa/spine-protocol": "0.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "20.19.2",
+    "typescript": "^5.6.3"
+  }
+}
