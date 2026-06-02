@@ -1,0 +1,37 @@
+# Hapa Cultivation Suite Agent Guide
+
+## Node Role
+
+`hapa-cultivation-suite` is a TypeScript monorepo for Hapa protocol tooling, capsule apps, workers, parity APIs, and cultivation/growth mechanics. It is a prototype tooling workspace rather than one single runtime node.
+
+## Source Of Truth
+
+- `README.md` defines the workspace map and current verification guidance.
+- `packages/hapa-port-schema/` owns Hapa Forge export and handoff zip parsing/writing.
+- `packages/spine-protocol/` owns event-sourced job lifecycle state.
+- `workers/hapa-parity-api/` owns HTTP parity surfaces for CLI/library operations.
+- `apps/` holds prototype UIs such as Battle Mrank and Mimi's Garden.
+- `SECURITY.md` defines publication secret checks.
+
+## Safe Edit Boundaries
+
+- Keep library, CLI, HTTP, worker, and app parity explicit; do not update one surface without tests for the others.
+- Do not commit `.env`, local job stores, generated capsules, build outputs, private task data, media exports, or dependency folders.
+- Preserve zip/schema compatibility for Hapa handoff artifacts.
+- Treat app outputs and worker results as runtime artifacts unless reviewed as fixtures.
+- Keep package boundaries intact unless a monorepo architecture decision says otherwise.
+
+## Hapa Connectivity
+
+- Reads protocol specs, Hapa port/handoff zips, job events, task/capsule definitions, app interactions, and worker requests.
+- Produces capsule builds, parity API responses, protocol test outputs, job state, and handoff artifacts.
+- Related nodes: `hapa-dev-proto`, Hapa wiki, `hapa-anvil-node`, `hapa-open-tasks-node`, `hapa-quest-keeper`, and Overwatch operations.
+- Source and schemas belong in Git; generated capsules and private worker artifacts belong in `hapa-vault`.
+
+## Verification
+
+```bash
+npm test
+```
+
+Run package-local tests when changing a specific workspace package or worker.
