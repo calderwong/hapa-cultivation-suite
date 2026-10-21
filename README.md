@@ -12,6 +12,26 @@ Calder welcomes **for-profit and nonprofit teams and organizations** to suggest 
 
 A small Node/TypeScript monorepo.
 
+## Prerequisites and local setup
+
+Use npm with workspaces and a Node.js version compatible with the locked Vite
+7.3 toolchain (`^20.19.0 || >=22.12.0`). Install from this repository root so
+npm links `packages/*`, `apps/*` and `workers/*` together:
+
+```sh
+npm ci
+npm test
+```
+
+`npm ci` uses the committed lockfile and installs dependencies; `npm test`
+runs workspace test scripts where configured and compiles their TypeScript.
+It is not a UI launch or a service-readiness check. For one UI, choose its
+workspace explicitly, for example `npm run dev --workspace @hapa/battle-mrank`.
+Starting the parity API or Pulse worker is a separate operation; inspect that
+workspace's configuration, output paths and intended work before running it.
+The root `build`, capsule and end-to-end scripts create broader outputs and
+are not prerequisites for reading the source documentation.
+
 ## Workspaces
 
 - **packages/hapa-port-schema**
