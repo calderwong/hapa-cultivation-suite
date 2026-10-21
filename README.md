@@ -2,6 +2,43 @@
 
 A small Node/TypeScript monorepo.
 
+## Setup and prerequisites
+
+Use a Node/npm workspace toolchain compatible with the lockfile. The locked
+Vite 7.3.0 and React plugin declare Node `^20.19.0 || >=22.12.0`; an older Node
+installation is insufficient for the app toolchain. See [root scripts](package.json)
+and [the dependency lock](package-lock.json).
+
+From this repository root, prepare dependencies in the chosen development
+environment, then build or test the intended workspaces:
+
+```bash
+npm ci
+npm test
+# Optional all-workspace production build:
+npm run build
+# Optional app development server:
+npm run dev --workspace @hapa/battle-mrank
+```
+
+Dependency installation may use the network and writes `node_modules`; it is
+separate from source/documentation review. The root test script runs only
+workspaces that declare tests. Port/schema and Spine tests compile their own
+packages; the parity API tests also build both libraries. A passing package
+suite does not qualify every app, worker, screenshot or end-to-end workflow.
+`npm run e2e` additionally needs the separately prepared Playwright environment.
+
+This historical checkout currently has no local TypeScript executable. Its
+documentation-campaign test attempt stopped before compilation with
+`tsc: command not found`; no passing test result is claimed for this copy.
+Prepare its dependencies before rerunning the package gate. A passing result
+from another checkout does not replace this one's evidence.
+
+Starting a parity API or pulse worker is a distinct operating action. Read the
+chosen workspace's source/configuration and preserve local job stores, private
+capsules and generated outputs; dependency setup does not authorize worker
+execution or public network exposure.
+
 ## Workspaces
 
 - **packages/hapa-port-schema**
