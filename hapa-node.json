@@ -1,0 +1,11 @@
+{
+  "id": "hapa-cultivation-suite",
+  "name": "Hapa Cultivation Suite",
+  "intention": "Maintain the Cultivation Suite protocol, workspace libraries, and parity API source.",
+  "packageManifest": "package.json",
+  "source": "https://github.com/calderwong/hapa-cultivation-suite",
+  "documentation": {
+    "entry": "README.md",
+    "connectivity": "docs/HAPA_CONNECTIVITY.md"
+  }
+}
