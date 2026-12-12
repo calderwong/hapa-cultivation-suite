@@ -24,6 +24,7 @@ environment, then build or test the intended workspaces:
 
 ```bash
 npm ci
+npm run validate
 npm test
 # Optional all-workspace production build:
 npm run build
@@ -38,11 +39,10 @@ packages; the parity API tests also build both libraries. A passing package
 suite does not qualify every app, worker, screenshot or end-to-end workflow.
 `npm run e2e` additionally needs the separately prepared Playwright environment.
 
-The historical documentation checkout lacked a local TypeScript executable. Its
-documentation-campaign test attempt stopped before compilation with
-`tsc: command not found`; no passing test result is claimed for this copy.
-Prepare its dependencies before rerunning the package gate. A passing result
-from another checkout does not replace this one's evidence.
+Run validation from the root so npm first builds the Port and Spine libraries.
+Their package exports point at compiled files in `dist/`. Worker type checks
+need those declarations even when the workers themselves run with `--noEmit`.
+The root `prevalidate` script prepares both dependencies on a fresh checkout.
 
 Starting a parity API or pulse worker is a distinct operating action. Read the
 chosen workspace's source/configuration and preserve local job stores, private

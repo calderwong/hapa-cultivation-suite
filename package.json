@@ -11,6 +11,7 @@
     "build": "npm --workspaces run build",
     "build:zip": "node scripts/build-capsules.mjs",
     "validate:capsules": "node scripts/build-capsules.mjs validate --inDir capsules",
+    "prevalidate": "npm run build --workspace @hapa/hapa-port-schema --workspace @hapa/spine-protocol",
     "validate": "npm --workspaces run validate",
     "test": "npm --workspaces run test --if-present",
     "e2e": "npm run build && playwright test"
