@@ -21,7 +21,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "validate": "tsc -p tsconfig.build.json --noEmit",
-    "test": "npm run build && node --test \"test/**/*.test.js\""
+    "test": "npm run build && node --test"
   },
   "dependencies": {
     "fflate": "^0.8.2"
