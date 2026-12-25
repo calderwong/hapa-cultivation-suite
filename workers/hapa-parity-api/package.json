@@ -18,7 +18,7 @@
     "build": "tsc -p tsconfig.build.json",
     "validate": "tsc -p tsconfig.build.json --noEmit",
     "start": "node dist/cli.js",
-    "test": "npm --prefix ../.. --workspace @hapa/spine-protocol run build && npm --prefix ../.. --workspace @hapa/hapa-port-schema run build && npm run build && node --test \"test/**/*.test.js\""
+    "test": "npm --prefix ../.. --workspace @hapa/spine-protocol run build && npm --prefix ../.. --workspace @hapa/hapa-port-schema run build && npm run build && node --test"
   },
   "dependencies": {
     "@hapa/hapa-port-schema": "0.1.0",

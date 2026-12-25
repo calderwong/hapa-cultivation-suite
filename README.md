@@ -12,6 +12,45 @@ Calder welcomes **for-profit and nonprofit teams and organizations** to suggest 
 
 A small Node/TypeScript monorepo.
 
+A Node/TypeScript workspace for protocol tools, workers and two prototype apps. See the [feature parity matrix](docs/FEATURE_PARITY.md), [node manifest](hapa-node.json) and [agent guide](AGENTS.md).
+
+## Setup and prerequisites
+
+Use a Node/npm workspace toolchain compatible with the lockfile. The locked
+Vite 7.3.0 and React plugin declare Node `^20.19.0 || >=22.12.0`; an older Node
+installation is insufficient for the app toolchain. See [root scripts](package.json)
+and [the dependency lock](package-lock.json).
+
+From this repository root, prepare dependencies in the chosen development
+environment, then build or test the intended workspaces:
+
+```bash
+npm ci
+npm run validate
+npm test
+# Optional all-workspace production build:
+npm run build
+# Optional app development server:
+npm run dev --workspace @hapa/battle-mrank
+```
+
+Dependency installation may use the network and writes `node_modules`; it is
+separate from source/documentation review. The root test script runs only
+workspaces that declare tests. Port/schema and Spine tests compile their own
+packages; the parity API tests also build both libraries. A passing package
+suite does not qualify every app, worker, screenshot or end-to-end workflow.
+`npm run e2e` additionally needs the separately prepared Playwright environment.
+
+Run validation from the root so npm first builds the Port and Spine libraries.
+Their package exports point at compiled files in `dist/`. Worker type checks
+need those declarations even when the workers themselves run with `--noEmit`.
+The root `prevalidate` script prepares both dependencies on a fresh checkout.
+
+Starting a parity API or pulse worker is a distinct operating action. Read the
+chosen workspace's source/configuration and preserve local job stores, private
+capsules and generated outputs; dependency setup does not authorize worker
+execution or public network exposure.
+
 ## Prerequisites and local setup
 
 Use npm with workspaces and a Node.js version compatible with the locked Vite
@@ -91,6 +130,20 @@ are not prerequisites for reading the source documentation.
 
 ## Hapa ecosystem context
 
+<p>
+  <img src="docs/assets/hapa-ecosystem-context/overview.jpg" alt="Hapa ecosystem context visual showing modular nodes, human and AI-agent interfaces, Hapa Cards, avatar-agents, Second Brain, and wiki enrichment loop" width="100%">
+</p>
+
+### Shared ecosystem pattern
+
+Hapa is built as a constellation of modular nodes. Each node owns a focused capability, but participates in a shared protocol for provenance, handoff, cards, memory, and operations.
+
+Every node is designed for both human operators and AI agents. The target contract is three surfaces: a UI for direct human review/control, an API for node-to-node and agent calls, and a CLI for scripted runs, audits, and handoffs. Individual repos may be at different maturity levels, but the public contract is that humans and agents can inspect, operate, and verify the node.
+
+Hapa nodes power AI agents and avatar-agents that build new nodes and enhance existing ones. As work moves through the ecosystem, it is mined for utility, wisdom, and repeatable logic, then distilled into Hapa Cards: portable packets of skills, context, memories, and operational patterns.
+
+Humans and AIs use Hapa Cards to discuss, ideate, prototype, and deploy increasingly complex workflows through a playable, card-collecting mechanic. Collaboration history, skills, work artifacts, and canonical decisions are stored in [hapa-second-brain](https://github.com/calderwong/hapa-second-brain), enriched into [Hapa Worldbuilding Wiki](https://github.com/calderwong/hapa-worldbuilding-wiki) entries, and converted back into cards. Avatar-agents can also be combined or specialized into purpose-built identities with their own storage, lore, canon, card decks, skills, and protocols.
+
 ### Purpose
 
 Pulse/cultivation TypeScript monorepo for protocol tooling, capsule apps, workers, and experimental Hapa growth mechanics.
@@ -135,3 +188,13 @@ Pulse/cultivation TypeScript monorepo for protocol tooling, capsule apps, worker
 - Prefer loopback/local operation first; expose network services only with explicit auth and operator intent.
 - When this node produces artifacts for another node, record enough provenance for the receiving node or wiki page to recover the source path, command, prompt, or API request.
 - Keep `README.md`, `LICENSE`, `NOTICE.md` where applicable, and repo-local screenshots current as the node evolves.
+
+<!-- HAPA_NODE_ATLAS_DEMO:START -->
+## See It In Action
+
+<a href="https://calderwong.github.io/hapa-node-atlas/">
+  <img src="https://calderwong.github.io/hapa-node-atlas/assets/atalas-hero-loop-poster.jpg" alt="Hapa Node Atlas live demo" width="360">
+</a>
+
+[Open the Hapa Node Atlas demo](https://calderwong.github.io/hapa-node-atlas/)
+<!-- HAPA_NODE_ATLAS_DEMO:END -->

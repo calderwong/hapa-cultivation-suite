@@ -6,6 +6,7 @@
   "source": "https://github.com/calderwong/hapa-cultivation-suite",
   "documentation": {
     "entry": "README.md",
-    "connectivity": "docs/HAPA_CONNECTIVITY.md"
+    "connectivity": "docs/HAPA_CONNECTIVITY.md",
+    "parity": "docs/FEATURE_PARITY.md"
   }
 }
